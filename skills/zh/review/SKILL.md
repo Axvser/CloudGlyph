@@ -95,7 +95,7 @@
 
 ### 图表与公式校验（真实引擎渲染 + 降级预检）
 
-图表与公式必须由**真实渲染引擎**校验——这是基准真相，而非肉眼或启发式。**一次性准备**：在 `<CloudGlyph_Child_Git>/src/CloudGlyph/Assets/Docs/scripts/` 下运行 `npm install`（提供 mermaid/katex/jsdom）并把 `plantuml.jar` 放到脚本旁（或用 `--jar <路径>` 指定）。然后运行：
+图表与公式必须由**真实渲染引擎**校验——这是基准真相，而非肉眼或启发式。**一次性准备**：在 `<CloudGlyph_Child_Git>/Assets/Docs/scripts/` 下运行 `npm install`（提供 mermaid/katex/jsdom）并把 `plantuml.jar` 放到脚本旁（或用 `--jar <路径>` 指定）。然后运行：
 
 - [ ] **PlantUML（真实引擎）** — `python validate-plantuml.py <Wiki_Root> --engine java`；真实的 `plantuml.jar -checkonly` 必须无错误
 - [ ] **Mermaid（真实解析器）** — `node validate-mermaid.js <Wiki_Root>`；真实的 `mermaid.parse` 不得抛异常

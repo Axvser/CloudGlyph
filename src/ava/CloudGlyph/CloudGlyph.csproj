@@ -6,8 +6,19 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   
+  <!--
+    The wiki content/config and fonts live at the repo root so the Avalonia viewer and the
+    lightweight web viewer (src/web/) read the same files. Link keeps the embedded resource
+    paths at `Assets/...`, so every existing `avares://CloudGlyph/Assets/...` URI keeps working.
+    Docs/scripts (validators, plantuml.jar, node_modules) are tooling and are not embedded.
+    tree.json / languages_index.json are tracked (not gitignored) so this glob sees them when
+    MSBuild evaluates the project, which happens before the generator targets run.
+  -->
   <ItemGroup>
-    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="..\..\..\Assets\**"
+                      Exclude="..\..\..\Assets\Docs\scripts\**">
+      <Link>Assets/%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </AvaloniaResource>
   </ItemGroup>
 
   <ItemGroup>
@@ -63,19 +74,19 @@
            Text="Python interpreter not found (tried python3, python, py). Install Python, or override with /p:PythonCommand=python3." />
   </Target>
 
-  <!-- Auto-generate languages_index.json and embed as AvaloniaResource before build -->
+  <!-- Regenerate languages_index.json before build; the tracked file is embedded by the glob above. -->
   <Target Name="GenerateLanguagesJson" BeforeTargets="BeforeBuild" DependsOnTargets="ResolvePythonCommand">
-    <Exec Command="$(PythonCommand) &quot;$(MSBuildProjectDirectory)/Assets/Docs/scripts/gen_lang_index.py&quot;"
-		  ConsoleToMSBuild="true" 
-		  LogStandardErrorAsError="false" 
+    <Exec Command="$(PythonCommand) &quot;$(MSBuildProjectDirectory)/../../../Assets/Docs/scripts/gen_lang_index.py&quot;"
+		  ConsoleToMSBuild="true"
+		  LogStandardErrorAsError="false"
 		  StandardOutputImportance="normal" />
   </Target>
 
-  <!-- Auto-generate tree.json index from directory structure before build -->
+  <!-- Regenerate each language's tree.json before build; the tracked files are embedded by the glob above. -->
   <Target Name="GenerateTreeJson" BeforeTargets="BeforeBuild" DependsOnTargets="ResolvePythonCommand">
-    <Exec Command="$(PythonCommand) &quot;$(MSBuildProjectDirectory)/Assets/Docs/scripts/gen_tree.py&quot;"
-		  ConsoleToMSBuild="true" 
-		  LogStandardErrorAsError="false" 
+    <Exec Command="$(PythonCommand) &quot;$(MSBuildProjectDirectory)/../../../Assets/Docs/scripts/gen_tree.py&quot;"
+		  ConsoleToMSBuild="true"
+		  LogStandardErrorAsError="false"
 		  StandardOutputImportance="normal" />
   </Target>
 </Project>

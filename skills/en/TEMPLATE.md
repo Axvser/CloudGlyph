@@ -17,9 +17,9 @@ Strictly follow the workflow defined in this SKILL to produce Wiki documentation
 
 > MainSKILL_Path:[request] - Path to the installed copy of this skill. It does not locate the wiki repo
 
-> Wiki_Root:[CloudGlyph_Child_Git/src/CloudGlyph/Assets/Docs/content/{languages}/] - Root directory for output documentation, dynamically divided by language.
+> Wiki_Root:[CloudGlyph_Child_Git/Assets/Docs/content/{languages}/] - Root directory for output documentation, dynamically divided by language.
 
-> LanguageMap_List:[CloudGlyph_Child_Git/src/CloudGlyph/Assets/Docs/config/languages.json] - Range of languages supported by the Wiki
+> LanguageMap_List:[CloudGlyph_Child_Git/Assets/Docs/config/languages.json] - Range of languages supported by the Wiki
 
 > LanguageTargets_List:[request] - Range of languages the user wants the Wiki to support
 

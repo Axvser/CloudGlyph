@@ -1,0 +1,706 @@
+/* ========== Dark theme (CSS variables + highlight.js) ========== */
+html.theme-dark {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #252526;
+    --text-primary: #d4d4d4;
+    --text-secondary: #cccccc;
+    --border-color: #3c3c3c;
+    --link-color: #3794ff;
+    --inline-code-bg: #2d2d2d;
+    --inline-code-color: #ce9178;
+    --blockquote-border: #3794ff;
+    --blockquote-bg: rgba(30,30,30,0.2);
+    --heading-color: #569cd6;
+    --pre-bg: #1e1e1e;
+    --table-header-bg: #2d2d2d;
+    --scrollbar-thumb: #424242;
+    --scrollbar-hover: #555;
+}
+
+/* ===== highlight.js dark theme (VS style) ===== */
+html.theme-dark .hljs {
+    background: #1e1e1e;
+    color: #dcdcdc;
+}
+html.theme-dark .hljs-keyword,
+html.theme-dark .hljs-literal,
+html.theme-dark .hljs-symbol,
+html.theme-dark .hljs-name { color: #569cd6; }
+html.theme-dark .hljs-built_in,
+html.theme-dark .hljs-type { color: #4ec9b0; }
+html.theme-dark .hljs-class,
+html.theme-dark .hljs-number { color: #b5cea8; }
+html.theme-dark .hljs-string,
+html.theme-dark .hljs-meta-string { color: #d69d85; }
+html.theme-dark .hljs-title { color: #DCDCAA; }
+html.theme-dark .hljs-title.class_,
+html.theme-dark .hljs-title.class_.inherited__ { color: #4EC9B0; }
+html.theme-dark .hljs-params { color: #9CDCFE; }
+html.theme-dark .hljs-comment,
+html.theme-dark .hljs-quote { color: #6a9955; font-style: italic; }
+html.theme-dark .hljs-variable { color: #9CDCFE; }
+/* C# string interpolation: {expr} inside $"..." */
+html.theme-dark .hljs-subst { color: #9CDCFE; }
+html.theme-dark .hljs-template-variable { color: #bd63c5; }
+html.theme-dark .hljs-attr,
+html.theme-dark .hljs-attribute,
+html.theme-dark .hljs-property { color: #9cdcfe; }
+html.theme-dark .hljs-meta { color: #9b9b9b; }
+html.theme-dark .hljs-tag { color: #569cd6; }
+html.theme-dark .hljs-bullet,
+html.theme-dark .hljs-selector-attr,
+html.theme-dark .hljs-selector-class,
+html.theme-dark .hljs-selector-id,
+html.theme-dark .hljs-selector-pseudo,
+html.theme-dark .hljs-selector-tag { color: #d7ba7d; }
+html.theme-dark .hljs-section { color: gold; }
+html.theme-dark .hljs-link { color: #569cd6; text-decoration: underline; }
+html.theme-dark .hljs-emphasis { font-style: italic; }
+html.theme-dark .hljs-strong { font-weight: bold; }
+html.theme-dark .hljs-addition { background: rgba(155,185,85,0.15); color: #b5cea8; }
+html.theme-dark .hljs-deletion { background: rgba(192,0,0,0.1); color: #ce9178; }
+html.theme-dark .hljs-regexp,
+html.theme-dark .hljs-template-tag { color: #9a5334; }
+html.theme-dark .hljs-doctag { color: #608b4e; }
+
+/* ========== Light theme ========== */
+html.theme-light {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --border-color: #d4d4d4;
+    --link-color: #005fb8;
+    --inline-code-bg: #f0f0f0;
+    --inline-code-color: #c7254e;
+    --blockquote-border: #005fb8;
+    --blockquote-bg: rgba(0,0,0,0.04);
+    --heading-color: #800000;
+    --pre-bg: #f8f8f8;
+    --table-header-bg: #f0f0f0;
+    --scrollbar-thumb: #c1c1c1;
+    --scrollbar-hover: #a1a1a1;
+}
+
+/* ===== highlight.js light theme (VS style) ===== */
+html.theme-light .hljs {
+    background: #fff;
+    color: #000;
+}
+html.theme-light .hljs-keyword,
+html.theme-light .hljs-literal,
+html.theme-light .hljs-name,
+html.theme-light .hljs-selector-tag,
+html.theme-light .hljs-tag { color: #00f; }
+html.theme-light .hljs-built_in,
+html.theme-light .hljs-type { color: #2b91af; }
+html.theme-light .hljs-class,
+html.theme-light .hljs-number { color: #098658; }
+html.theme-light .hljs-string,
+html.theme-light .hljs-template-tag,
+html.theme-light .hljs-template-variable { color: #a31515; }
+html.theme-light .hljs-title { color: #795E26; }
+html.theme-light .hljs-title.class_,
+html.theme-light .hljs-title.class_.inherited__ { color: #267F99; }
+html.theme-light .hljs-params { color: #001080; }
+html.theme-light .hljs-comment,
+html.theme-light .hljs-quote,
+html.theme-light .hljs-variable { color: #008000; }
+/* C# string interpolation: {expr} inside $"..." */
+html.theme-light .hljs-subst { color: #001080; }
+html.theme-light .hljs-attr { color: #f00; }
+html.theme-light .hljs-attribute,
+html.theme-light .hljs-property { color: #001080; }
+html.theme-light .hljs-meta,
+html.theme-light .hljs-selector-attr,
+html.theme-light .hljs-selector-pseudo { color: #2b91af; }
+html.theme-light .hljs-section { color: #00f; }
+html.theme-light .hljs-link { color: #00b0e8; }
+html.theme-light .hljs-bullet,
+html.theme-light .hljs-symbol { color: #00b0e8; }
+html.theme-light .hljs-emphasis { font-style: italic; }
+html.theme-light .hljs-strong { font-weight: bold; }
+html.theme-light .hljs-addition { background: #e6ffe6; color: #008000; }
+html.theme-light .hljs-deletion { background: #ffe6e6; color: #a31515; }
+html.theme-light .hljs-doctag { color: #808080; }
+
+/* ========== Base styles ========== */
+html, body { margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px; line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    padding: 20px 28px; word-wrap: break-word;
+}
+h1,h2,h3,h4,h5,h6 { color: var(--heading-color); font-weight: 600; margin-top: 24px; margin-bottom: 16px; line-height: 1.25; }
+h1 { font-size: 2em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3em; }
+p { margin: 0 0 16px 0; }
+a { color: var(--link-color); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace; font-size: 13px; }
+p>code,li>code { background: var(--inline-code-bg); padding: 2px 6px; border-radius: 3px; color: var(--inline-code-color); }
+pre { background: var(--pre-bg); border: 1px solid var(--border-color); border-radius: 4px; padding: 16px; overflow-x: auto; margin-bottom: 16px; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 0 0 16px 0; padding: 0 1em; color: var(--text-secondary); border-left: 4px solid var(--blockquote-border); background: var(--blockquote-bg); }
+table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+th,td { padding: 8px 12px; border: 1px solid var(--border-color); text-align: left; }
+th { background: var(--table-header-bg); font-weight: 600; }
+tr:nth-child(even) { background: rgba(128,128,128,0.05); }
+ul,ol { padding-left: 2em; margin-bottom: 16px; }
+hr { border: none; border-top: 1px solid var(--border-color); margin: 24px 0; }
+img { max-width: 100%; }
+.footnotes { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 0.9em; }
+.footnote-ref { font-size: 0.85em; vertical-align: super; }
+.katex-error { color: #f14c4c; }
+.katex-block { text-align: center; margin: 16px 0; overflow-x: auto; }
+.mermaid-container { text-align: center; margin: 16px 0; }
+/* Empty-state placeholder (configurable via emptyPlaceholder; blank by default) */
+.empty-placeholder {
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 80px;
+    font-style: italic;
+    user-select: none;
+}
+
+/* ===== Code block wrapper (language label + copy button) ===== */
+/* Remove markdown-it outer <pre> border to avoid double borders */
+pre:has(.code-block-wrapper) {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    overflow: visible !important;
+    border-radius: 0;
+}
+pre:has(.code-block-wrapper) > code {
+    background: none;
+    padding: 0;
+}
+.code-block-wrapper {
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+.code-block-wrapper .code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-secondary);
+    padding: 4px 12px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border-color);
+    user-select: none;
+}
+.code-block-wrapper .code-lang {
+    color: var(--text-secondary);
+    font-family: 'Cascadia Code', Consolas, monospace;
+    text-transform: lowercase;
+}
+.code-block-wrapper .copy-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.code-block-wrapper .copy-btn:hover {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+.code-block-wrapper .copy-btn.copied {
+    color: #4ec9b0;
+    border-color: #4ec9b0;
+}
+.code-block-wrapper pre {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+}
+.code-block-wrapper pre code {
+    display: block;
+    padding: 12px 16px;
+}
+.code-block-wrapper .code-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+.code-block-wrapper .code-actions .copy-btn {
+    margin-left: 8px;
+}
+.code-block-wrapper .resize-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 3px;
+    padding: 0 6px;
+    font-size: 13px;
+    cursor: pointer;
+    line-height: 1.4;
+    transition: background 0.15s, color 0.15s;
+}
+.code-block-wrapper .resize-btn:hover {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+/* Scrollbar corner where horizontal & vertical scrollbars meet — default is an
+   opaque (white) square; make it transparent so the code block's own
+   --pre-bg shows through (matches dark/light theme automatically). */
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ===== Task lists ===== */
+.task-list-item { list-style: none; margin-left: 0; }
+.task-list-item input[type="checkbox"] {
+    margin-right: 8px;
+    appearance: none; -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    background: var(--bg-primary);
+    cursor: default;
+    vertical-align: middle;
+    position: relative;
+}
+.task-list-item input[type="checkbox"]:checked {
+    background: var(--link-color);
+    border-color: var(--link-color);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z'/%3E%3C/svg%3E");
+    background-size: contain;
+}
+#preview-panel .task-list-item { list-style: none; margin-left: 0; }
+#preview-panel .task-list-item input[type="checkbox"] {
+    margin-right: 8px;
+    appearance: none; -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border: 1px solid #555;
+    border-radius: 3px;
+    background: #2d2d2d;
+    cursor: default;
+    vertical-align: middle;
+    position: relative;
+}
+#preview-panel .task-list-item input[type="checkbox"]:checked {
+    background: #3794ff;
+    border-color: #3794ff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z'/%3E%3C/svg%3E");
+    background-size: contain;
+}
+
+/* ===== Blockquotes ===== */
+blockquote {
+}
+
+/* ===== PlantUML diagrams ===== */
+.puml-container {
+    text-align: center;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 8px 0;
+    background: var(--bg-primary);
+}
+.puml-container img {
+    max-width: 100%;
+    height: auto;
+}
+/* Dark theme: invert(hue-rotate(180deg)) to match the body background #1e1e1e.
+   invert(0.882) transforms white (#ffffff) → #1e1e1e exactly. */
+.puml-dark img {
+    filter: invert(0.882) hue-rotate(180deg);
+    -webkit-filter: invert(0.882) hue-rotate(180deg);
+}
+
+/* ===== Chat / collapsible status blocks ===== */
+/* ```chat[label]``` renders a <details> panel. The top-right badge carries an
+   icon chosen from the step state and a halo that spins while the step is live. */
+html.theme-dark, html.theme-light {
+    --chat-bg: var(--bg-secondary);
+    --chat-glass-blur: 5px;
+}
+/* The badge uses white light on the dark theme; the light theme needs a dark
+   accent or the glow disappears into the page. */
+html.theme-dark {
+    --chat-status-color: rgba(255, 255, 255, 0.76);
+    --chat-status-glow: rgba(255, 255, 255, 0.18);
+}
+html.theme-light {
+    --chat-status-color: rgba(20, 20, 20, 0.55);
+    --chat-status-glow: rgba(20, 20, 20, 0.10);
+}
+.chat-block-wrap {
+    position: relative;
+    margin: 16px 0;
+}
+.chat-block {
+    margin: 0;
+    border: 1px solid var(--border-color);
+    border-left: none;
+    /* The left edge is deliberately open and square; only the right side is
+       rounded. */
+    border-radius: 0 6px 6px 0;
+    background: var(--chat-bg);
+    overflow: hidden;
+}
+
+/* Persistent top-right status badge: a glowing arc spins while the panel is
+   live. [static] / [done] / [idle] freezes it. */
+.chat-status {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    /* 27px - 15px logo = 6px on each side. The old 26px box produced a 5.5px
+       inset, which rasterised the SVG half a pixel off-centre at 1x DPI. */
+    width: 27px;
+    height: 27px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    border-radius: 50%;
+    color: var(--chat-status-color);
+    background: rgba(127, 127, 127, 0.12);
+    background: color-mix(in srgb, var(--chat-status-color) 10%, var(--chat-bg));
+    box-shadow: inset 0 0 0 1px var(--chat-status-glow);
+}
+.chat-status-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid var(--chat-status-glow);
+    border-top-color: var(--chat-status-color);
+    border-right-color: var(--chat-status-color);
+    box-shadow: 0 0 var(--chat-glass-blur) var(--chat-status-glow);
+    filter: drop-shadow(0 0 var(--chat-glass-blur) var(--chat-status-glow));
+}
+/* Dotted inner ring, as in the reference HUD badge. */
+.chat-status-ring::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    border: 1px dotted var(--chat-status-color);
+    opacity: 0.7;
+}
+.chat-status-live .chat-status-ring {
+    animation: chat-spin 1.8s linear infinite;
+}
+.chat-status:not(.chat-status-live) .chat-status-ring { opacity: 0.45; }
+.chat-status:not(.chat-status-live) .chat-status-logo { opacity: 0.7; }
+/* Terminal states show the icon only — no outer live ring. */
+.chat-status-done .chat-status-ring,
+.chat-status-error .chat-status-ring { display: none; }
+.chat-status-logo {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+.chat-status-logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 var(--chat-glass-blur) var(--chat-status-glow));
+}
+/* The flex box centres the 24x24 viewBox exactly, but some drawings are not
+   optically centred inside it: the wedge of the wrench sits left/down, the
+   lightbulb's mass sits high, and the speech bubble sits left. Nudge the ink,
+   not the box, so the glyph reads as centred. Custom SVG artwork keeps its own
+   geometry and is deliberately not nudged. */
+.chat-icon-thinking { transform: translateY(0.27px); }
+/* The wrench's ink centroid is centred at 0.68px, but its bounding box stays
+   ~0.4 viewBox units left; 0.91px balances both and removes the residual
+   leftward read. */
+.chat-icon-tool { transform: translate(0.91px, -0.72px); }
+.chat-icon-chat { transform: translate(0.48px, -0.18px); }
+@keyframes chat-spin {
+    to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chat-status-live .chat-status-ring { animation: none; }
+}
+.chat-block > summary.chat-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Right padding reserves the status badge's corner. */
+    padding: 8px 46px 8px 12px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-weight: 600;
+    list-style: none;
+    user-select: none;
+}
+.chat-block > summary.chat-summary::-webkit-details-marker { display: none; }
+.chat-block > summary.chat-summary:hover { color: var(--text-primary); }
+.chat-block[open] > summary.chat-summary { border-bottom: 1px solid var(--border-color); }
+/* Inline solid triangle with its ink centred in the viewBox, so rotating it
+   around the box centre keeps the arrow's geometric centre on the text
+   centreline. */
+.chat-chevron {
+    display: block;
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+    transform: rotate(0deg);
+    transition: transform 0.15s ease;
+}
+.chat-chevron svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    stroke: none;
+}
+.chat-block[open] .chat-chevron { transform: rotate(90deg); }
+.chat-label { min-width: 0; overflow-wrap: anywhere; }
+.chat-body { padding: 12px; }
+.chat-body > :first-child { margin-top: 0; }
+.chat-body > :last-child { margin-bottom: 0; }
+.chat-error {
+    margin: 16px 0;
+    padding: 8px 12px;
+    border: 1px solid #f14c4c;
+    border-radius: 6px;
+    color: #f14c4c;
+}
+.chat-error pre {
+    margin: 8px 0 0;
+    border-color: #f14c4c;
+    color: inherit;
+}
+
+/* ===== Function plots (function-plot) ===== */
+/* Suppress the platform's own long-press sheet (iOS "Save Image", Android's image
+   menu) over the three exportable members -- ours replaces it. Scoped to these
+   classes so the platform menu still works everywhere else in the document. */
+.mermaid-container,
+.plot-container,
+.puml-container {
+    -webkit-touch-callout: none;
+}
+
+.plot-container {
+    text-align: center;
+    margin: 16px 0;
+    /* function-plot sizes its <svg> from the JSON width/height, which may exceed a
+       narrow pane — scroll inside the container rather than clipping or overflowing. */
+    overflow-x: auto;
+}
+.plot-container svg.function-plot {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    /* SVG's initial fill is black and function-plot only sets fill on tick text,
+       so the title and axis labels would be invisible on the dark theme. Setting it
+       here also lets a single `color` on .plot-container drive the whole frame. */
+    fill: currentColor;
+}
+/* function-plot's updateAxes() hard-codes stroke:black @ opacity .1 on every
+   .axis path/line, overriding d3-axis's currentColor — and with grid:true those
+   tick lines ARE the grid. Presentation attributes, so author CSS wins. */
+.plot-container svg .axis path,
+.plot-container svg .axis line {
+    stroke: currentColor;
+    opacity: 0.3;
+}
+.plot-container svg .axis .domain {
+    opacity: 0.6;
+}
+/* Origin lines (hard-coded black @ .2) */
+.plot-container svg path.x.origin,
+.plot-container svg path.y.origin {
+    stroke: currentColor;
+    opacity: 0.35;
+}
+/* Tip crosshair (hard-coded grey) and annotations (hard-coded #eee) */
+.plot-container svg .tip-x-line,
+.plot-container svg .tip-y-line {
+    stroke: currentColor;
+}
+.plot-container svg .annotations path {
+    stroke: currentColor;
+}
+
+/* ===== Export context menu ===== */
+/* Deliberately here and not in the generated custom-theme-css: the theme audit
+   only walks <style id="custom-theme-css"> and would classify every rule below as
+   a dead knob, because its fixture has no menu element. Built from the existing
+   variables so it themes without introducing any new ones. */
+.md-ctx-menu {
+    position: fixed;
+    z-index: 10000;
+    min-width: 160px;
+    padding: 4px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    user-select: none;
+}
+.md-ctx-item {
+    display: block;
+    width: 100%;
+    padding: 6px 10px;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.md-ctx-item:hover:not([disabled]) {
+    background: var(--bg-primary);
+}
+.md-ctx-item[disabled] {
+    opacity: 0.5;
+    cursor: default;
+}
+.md-export-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 10000;
+    max-width: 80%;
+    padding: 8px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid #f14c4c;
+    border-radius: 6px;
+    color: #f14c4c;
+    font-size: 13px;
+}
+
+/* ===== Responsive video / platform embed containers ===== */
+.embed-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    margin: 16px 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+}
+.embed-container iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+/* Facade (click-to-play) embed: static tile — the platform player only loads on click. */
+.embed-container .embed-facade {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #101010;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.embed-facade .embed-play {
+    width: 68px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    transition: background 0.15s, transform 0.15s;
+}
+.embed-facade .embed-play::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-left: 16px solid #161616;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+}
+.embed-facade:hover .embed-play {
+    background: #f00;
+    transform: scale(1.05);
+}
+.embed-facade:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+.embed-facade .embed-label {
+    position: absolute;
+    bottom: 8px;
+    left: 12px;
+    right: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    text-align: left;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Fault-tolerance fallbacks
+   Every degraded path must still show the user something: the source,
+   a reason, and a readable surface. A blank pane is never acceptable.
+   ════════════════════════════════════════════════════════════════ */
+.render-unavailable {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #f14c4c;
+    border-left-width: 4px;
+    border-radius: 4px;
+    background: rgba(241, 76, 76, 0.08);
+    color: #f14c4c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.render-fallback {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 12px;
+    color: var(--text-primary);
+    background: var(--pre-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 12px;
+}
+.puml-load-failed {
+    position: relative;
+}
+.puml-load-failed::after {
+    content: '⚠ PlantUML image failed to load';
+    display: block;
+    padding: 8px;
+    color: #f14c4c;
+    font-size: 12px;
+}

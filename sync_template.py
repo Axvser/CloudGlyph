@@ -6,6 +6,7 @@ Syncs the local repository with the latest remote template, preserving user docu
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -16,18 +17,32 @@ from pathlib import Path
 # Paths that are USER-owned in a child wiki repo and must never be overwritten by a sync:
 # the wiki content itself, and the local config (site title in site.json, the language map in
 # languages.json). Everything else (app code, skills, validators) is replaced from the template.
+#
+# The legacy src/CloudGlyph/Assets/* entries are kept for one release: an existing child repo
+# may still run its OLD copy of this script first, and that copy only knows those paths. The
+# migration below moves them to the root Assets/ layout before the new sync runs.
 PRESERVE_RELATIVES = (
+    "Assets/Docs/content",
+    "Assets/Docs/config",
     "src/CloudGlyph/Assets/Docs/content",
     "src/CloudGlyph/Assets/Docs/config",
 )
+# A tracked root file the static viewer reads at runtime and the template must never replace.
+PRESERVE_FILES = {"config.json"}
 PRESERVE_PARTS = [tuple(Path(p).parts) for p in PRESERVE_RELATIVES]
-IGNORE_DIRS = {".git", "bin", "obj", ".vs"}
-IGNORE_FILES = {".gitattributes"}
+IGNORE_DIRS = {".git", "bin", "obj", ".vs", "node_modules", "dist", ".vite"}
+# `.gitattributes` is repo-owned; plantuml.jar is a locally downloaded validator artifact
+# (gitignored) that must survive a sync instead of being pruned as "not in the template".
+IGNORE_FILES = {".gitattributes", "plantuml.jar"}
 
 
 def is_preserved(rel_parts: tuple[str, ...]) -> bool:
-    """True when a relative path is at or beneath one of the user-owned PRESERVE_RELATIVES."""
+    """True for user-owned paths (content/config trees and the root config.json)."""
+    if rel_parts and rel_parts[0] in PRESERVE_FILES:
+        return True
     return any(rel_parts[: len(pp)] == pp for pp in PRESERVE_PARTS)
+
+
 REPO_URL = "https://github.com/Axvser/CloudGlyph.git"
 BRANCH = "master"
 
@@ -48,6 +63,58 @@ def run_git(cmd: list[str], cwd: Path | None = None, check: bool = True) -> subp
         for line in stderr.splitlines():
             log(f"  git: {line}")
         sys.exit(1)
+
+
+# Legacy layout -> shared layout. The legacy files win on conflicts: they are the user's wiki,
+# while Assets/ may contain a template seed copied by an older sync run.
+LEGACY_ASSET_DIRS = (
+    ("src/CloudGlyph/Assets/Docs/content", "Assets/Docs/content"),
+    ("src/CloudGlyph/Assets/Docs/config", "Assets/Docs/config"),
+    ("src/CloudGlyph/Assets/Fonts", "Assets/Fonts"),
+)
+LEGACY_ASSET_FILES = (
+    ("src/CloudGlyph/Assets/avalonia-logo.ico", "Assets/avalonia-logo.ico"),
+    ("src/CloudGlyph/Assets/Docs/scripts/plantuml.jar", "Assets/Docs/scripts/plantuml.jar"),
+)
+
+
+def migrate_legacy_assets(repo_root: Path) -> None:
+    """Move an existing child repo's assets from src/CloudGlyph/Assets to root Assets/.
+
+    This runs before the clone/cleanup. Without it, the cleanup would see the old tree as
+    absent from the new template and delete the user's wiki content.
+    """
+    for old_rel, new_rel in LEGACY_ASSET_DIRS:
+        old, new = repo_root / old_rel, repo_root / new_rel
+        if not old.is_dir():
+            continue
+        new.mkdir(parents=True, exist_ok=True)
+        log(f"Migrating {old_rel} -> {new_rel} (legacy files win on conflicts)")
+        shutil.copytree(old, new, dirs_exist_ok=True)
+        shutil.rmtree(old)
+    for old_rel, new_rel in LEGACY_ASSET_FILES:
+        old, new = repo_root / old_rel, repo_root / new_rel
+        if not old.is_file():
+            continue
+        new.parent.mkdir(parents=True, exist_ok=True)
+        log(f"Migrating {old_rel} -> {new_rel}")
+        shutil.copy2(old, new)
+        old.unlink()
+    legacy_root = repo_root / "src/CloudGlyph/Assets"
+    if legacy_root.is_dir() and not any(legacy_root.iterdir()):
+        legacy_root.rmdir()
+        log("Removed empty src/CloudGlyph/Assets")
+
+
+def seed_root_config(repo_root: Path, source: Path) -> None:
+    """Copy the template's config.json only when the child has none; never overwrite it."""
+    target = repo_root / "config.json"
+    if target.exists():
+        return
+    template = source / "config.json"
+    if template.is_file():
+        log("Seeding root config.json from the template (it did not exist locally)")
+        shutil.copy2(template, target)
 
 
 def clone_to_temp(repo_root: Path) -> Path:
@@ -93,35 +160,38 @@ def sync_files(source: Path, target: Path) -> None:
             except Exception as e:
                 log(f"  WARNING: Could not copy {rel}: {e}")
 
-    # Remove files in target that exist in the preserve dir but not in the source
-    # (This handles the case where a file was added to the template under preserve area)
-    # We also need to clean up files in target that don't exist in source (outside preserve)
+    # Remove target entries absent from the template, outside the user-owned preserve area.
+    # os.walk (not rglob) lets us prune ignored directories before descending, so a large
+    # src/web/node_modules or bin/obj is never traversed.
     log("Cleaning up stale files...")
-    for dst_path in target.rglob("*"):
-        if dst_path == target:
-            continue
-        rel = dst_path.relative_to(target)
-        parts = rel.parts
-
-        # Skip ignored dirs
-        if any(part in IGNORE_DIRS for part in parts):
-            continue
-
-        # Skip user-owned preserve paths and their contents
-        if is_preserved(parts):
-            continue
-
-        src_path = source / rel
-        if not src_path.exists():
-            if dst_path.is_dir():
+    for root, dirnames, filenames in os.walk(target, topdown=True):
+        root_path = Path(root)
+        kept_dirs: list[str] = []
+        for dirname in dirnames:
+            if dirname in IGNORE_DIRS:
+                continue
+            rel = (root_path / dirname).relative_to(target)
+            if is_preserved(rel.parts):
+                continue
+            if not (source / rel).exists():
                 try:
-                    shutil.rmtree(dst_path)
+                    shutil.rmtree(root_path / dirname)
                     log(f"  Removed dir: {rel}")
                 except Exception as e:
                     log(f"  WARNING: Could not remove {rel}: {e}")
-            else:
+                continue
+            kept_dirs.append(dirname)
+        dirnames[:] = kept_dirs
+
+        for filename in filenames:
+            if filename in IGNORE_FILES:
+                continue
+            rel = (root_path / filename).relative_to(target)
+            if is_preserved(rel.parts):
+                continue
+            if not (source / rel).exists():
                 try:
-                    dst_path.unlink()
+                    (root_path / filename).unlink()
                     log(f"  Removed file: {rel}")
                 except Exception as e:
                     log(f"  WARNING: Could not remove {rel}: {e}")
@@ -143,10 +213,15 @@ def main() -> None:
 
     log(f"Repository root: {repo_root}")
 
+    # Move the pre-shared-layout tree before cleanup can see it as stale.
+    migrate_legacy_assets(repo_root)
+
     # Clone template to temp directory and sync
     tmp = clone_to_temp(repo_root)
 
     try:
+        # Seed the preserved root config only when the child has none.
+        seed_root_config(repo_root, tmp)
         # Sync files from template to local repository
         sync_files(tmp, repo_root)
     finally:

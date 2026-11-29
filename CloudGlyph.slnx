@@ -1,21 +1,25 @@
 <Solution>
   <Folder Name="/Core/">
-    <Project Path="src/CloudGlyph/CloudGlyph.csproj" />
+    <Project Path="src/ava/CloudGlyph/CloudGlyph.csproj" />
   </Folder>
   <Folder Name="/Platforms/">
-    <Project Path="src/CloudGlyph.Browser/CloudGlyph.Browser.csproj" />
-    <Project Path="src/CloudGlyph.Desktop/CloudGlyph.Desktop.csproj" />
+    <Project Path="src/ava/CloudGlyph.Browser/CloudGlyph.Browser.csproj" />
+    <Project Path="src/ava/CloudGlyph.Desktop/CloudGlyph.Desktop.csproj" />
   </Folder>
   <Folder Name="/Repo/">
     <File Path=".gitignore" />
+    <File Path="config.json" />
     <File Path="Directory.Packages.props" />
     <File Path="README.md" />
     <File Path="README.zh.md" />
   </Folder>
   <Folder Name="/Scripts/">
     <File Path="skills/gen_skill.py" />
-    <File Path="src/CloudGlyph/Assets/Docs/scripts/gen_lang_index.py" />
-    <File Path="src/CloudGlyph/Assets/Docs/scripts/gen_tree.py" />
+    <File Path="Assets/Docs/scripts/gen_lang_index.py" />
+    <File Path="Assets/Docs/scripts/gen_tree.py" />
     <File Path="sync_template.py" />
+  </Folder>
+  <Folder Name="/Web/">
+    <File Path="src/web/package.json" />
   </Folder>
 </Solution>

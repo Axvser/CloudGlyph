@@ -19,9 +19,9 @@ description: 分析工程源码，产出美观、规范的Wiki文档
 
 > MainSKILL_Path:[request] - 当前技能的已安装副本路径，不再用于定位 Wiki 仓库
 
-> Wiki_Root:[CloudGlyph_Child_Git/src/CloudGlyph/Assets/Docs/content/{languages}/] - 产出文档的根目录，按language划分的动态变量，例如编写英语时，它就是CloudGlyph_Child_Git/src/CloudGlyph/Assets/Docs/content/en/，Agent仅允许在Wiki_Root下编辑文档内容
+> Wiki_Root:[CloudGlyph_Child_Git/Assets/Docs/content/{languages}/] - 产出文档的根目录，按language划分的动态变量，例如编写英语时，它就是CloudGlyph_Child_Git/Assets/Docs/content/en/，Agent仅允许在Wiki_Root下编辑文档内容
 
-> LanguageMap_List:[CloudGlyph_Child_Git/src/CloudGlyph/Assets/Docs/config/languages.json] - Wiki支持语言的范围
+> LanguageMap_List:[CloudGlyph_Child_Git/Assets/Docs/config/languages.json] - Wiki支持语言的范围
 
 > LanguageTargets_List:[request] - 用户希望Wiki支持的语言范围
 

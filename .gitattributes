@@ -61,3 +61,7 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Generated navigation JSON: byte-identical across platforms (gen_tree.py writes LF)
+Assets/Docs/content/**/*.json text eol=lf
+Assets/Docs/content/languages_index.json text eol=lf

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cloud Glyph wiki">
+    <title>Cloud Glyph</title>
+    <script>
+        // Paint the OS theme immediately; config.json (when it sets an explicit theme) takes over
+        // as soon as it is loaded.
+        (function () {
+            try {
+                var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            } catch (e) { /* keep the default */ }
+        })();
+    </script>
+</head>
+<body>
+    <div id="app">
+        <header class="topbar">
+            <div class="topbar-grid">
+                <div class="brand">
+                    <button id="nav-toggle" class="icon-button nav-toggle" type="button"
+                            aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+                    <div class="brand-text">
+                        <h1 id="site-title" class="heading">Cloud Glyph</h1>
+                        <p id="site-subtitle" class="caption"></p>
+                    </div>
+                </div>
+
+                <div class="search-wrap" id="search-wrap">
+                    <input id="search-input" class="search-input" type="search"
+                           placeholder="Search pages…  (Ctrl+K)" autocomplete="off" spellcheck="false"
+                           role="combobox" aria-expanded="false" aria-controls="results-popup"
+                           aria-autocomplete="list" aria-label="Search pages">
+                    <button id="search-clear" class="search-clear" type="button"
+                            aria-label="Clear search" title="Clear search" hidden>✕</button>
+                    <div id="results-popup" class="results-popup" hidden>
+                        <div id="results-header" class="results-header">No matches</div>
+                        <div id="results-indexing" class="results-indexing" hidden>Building index…</div>
+                        <ol id="results-list" class="results-list" role="listbox" aria-label="Search results"></ol>
+                    </div>
+                </div>
+
+                <div class="language-wrap">
+                    <select id="language-select" class="language-select"
+                            aria-label="Document language" title="Document language"></select>
+                </div>
+            </div>
+        </header>
+
+        <div id="workspace" class="workspace">
+            <aside id="sidebar" class="sidebar" aria-label="Navigation">
+                <div class="sidebar-label">Navigation</div>
+                <nav id="tree" class="tree" role="tree" aria-label="Pages"></nav>
+            </aside>
+
+            <div id="splitter" class="splitter" role="separator" aria-orientation="vertical"
+                 aria-label="Resize navigation" aria-valuemin="200" aria-valuemax="520"
+                 aria-valuenow="280" tabindex="0"></div>
+
+            <main class="content">
+                <iframe id="preview-frame" class="preview-frame" title="Wiki content"
+                        allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen></iframe>
+                <div id="loading" class="loading" hidden aria-live="polite">Loading…</div>
+            </main>
+        </div>
+
+        <footer class="statusbar"><span id="status" class="caption"></span></footer>
+    </div>
+    <div id="nav-scrim" class="nav-scrim" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

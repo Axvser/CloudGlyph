@@ -288,7 +288,7 @@ FakesAssemblies/
 node_modules/
 
 # Doc validators local artifacts (real-engine validation; downloaded at setup)
-src/CloudGlyph/Assets/Docs/scripts/plantuml.jar
+Assets/Docs/scripts/plantuml.jar
 
 # Visual Studio 6 build log
 *.plg
@@ -456,9 +456,9 @@ $RECYCLE.BIN/
 !.vscode/launch.json
 !.vscode/extensions.json
 
-## Build-generated languages_index.json and tree.json (regenerated on each build)
-src/CloudGlyph/Assets/Docs/content/languages_index.json
-
 ## Generated SKILL.md (assembled from TEMPLATE.md + sub-skills)
 skills/SKILL.md
-src/CloudGlyph/Assets/Docs/content/*/tree.json
+
+## Lightweight web viewer build output
+src/web/dist/
+*.tsbuildinfo
